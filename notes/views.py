@@ -1,0 +1,15 @@
+
+from django.shortcuts import render
+from notes.models import Note
+from .forms import NoteForm
+
+def index(request):
+    notes = Note.objects.all().order_by('-id')
+    return render(request,"notes/index.html",{
+    'notes':notes
+    })
+def add_note(request):
+    form = NoteForm()
+    return render(request,"notes/add.html",{
+        "form":form
+    })
