@@ -5,10 +5,16 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Document</title>
-        <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+        {% block title %}
+            Notes App
+        {% endblock title %}
+        <link rel="stylesheet" href="{% static 'notes/style.css' %}?v=2">
     </head>
     <body>
         {% include "notes/partials/header.html" %}
+        {% if messages %}
+            {% for m in messages %}<p class="{{ m.tags }}">{{ m }}</p>{% endfor %}
+        {% endif %}
         {% block content %}
         {% endblock content %}
     </body>

@@ -10,3 +10,12 @@ class NoteForm(forms.Form):
         widget=forms.Textarea(),
         error_messages={'required':"Description is required."}
     )
+
+    def clean_description(self):    
+        des = self.cleaned_data.get('description','')
+        if len(des) < 10:
+            raise forms.ValidationError('Description must be at least 10 char long')
+        return des
+
+    def create(self, validated_data):
+        return Note.objects.create(**validated_data)

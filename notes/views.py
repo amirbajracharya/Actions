@@ -1,5 +1,6 @@
 
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
 from notes.models import Note
 from .forms import NoteForm
 
@@ -9,7 +10,22 @@ def index(request):
     'notes':notes
     })
 def add_note(request):
-    form = NoteForm()
+    if request.method == "POST":
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            form.create(form.cleaned_data)
+            messages.success(request,"Data added successfully")
+            return redirect("notes:index")
+        
+    else:
+        form = NoteForm()
+    
     return render(request,"notes/add.html",{
         "form":form
     })
+
+def delete_note(request, id):
+    note = get_object_or_404(Note, id=id)
+    note.delete()
+    messages.success(request, "Note deleted successfully")
+    return redirect("notes:index")
